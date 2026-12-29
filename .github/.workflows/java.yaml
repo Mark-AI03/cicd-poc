@@ -20,7 +20,7 @@ jobs:
   # 1st job --> compile
   compile:
     # runner type
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
 
     # steps inside the compile job
     steps:
@@ -43,7 +43,7 @@ jobs:
       
   # 2nd job --> test
   security-checks:
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
     needs: compile
     steps:
       # 1st step --> clone code

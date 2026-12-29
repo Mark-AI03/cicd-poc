@@ -43,4 +43,11 @@ Job 2: Security scans
 3. Install and run Gitleaks
 
 
+To set up a custom private runner:
+1. create an EC2 on 
+2. sudo apt update
 
+Go to Github actions --> runenrs --> self hosted runner, follow the steps below:
+![alt text](image.png)
+
+3. 
