@@ -3,6 +3,7 @@
 # cache stores dependencies in ram associated to the repo
 # other repos cannot restore it
 # pom.xml
+# added a new runner
 name: CICD pipeline
 
 # Best practice, run CI only on OR and Merge + block direct push to master
