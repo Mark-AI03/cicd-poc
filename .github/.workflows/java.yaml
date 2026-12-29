@@ -74,6 +74,7 @@ jobs:
         run: trivy fs --offline-scan --format json -o report.json .
 
       
+      
       # 4th step --> Install gitleaks for tokens, secrets scan
       - name: Gitleak scan
         run: sudo apt install gitleaks -y
