@@ -71,7 +71,7 @@ jobs:
           sudo apt-get install trivy -y
       # 3rd step --> run Trivy scan
       - name: Run Trivy scan
-        run: trivy fs --format json -o report.json .
+        run: trivy fs --offline-scan --format json -o report.json .
 
       # 4th step --> Install gitleaks for tokens, secrets scan
       - name: Gitleak scan
