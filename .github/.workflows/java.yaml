@@ -68,7 +68,3 @@ jobs:
       # 5th step --> run gitleaks scan
       - name: Run Gitleaks scan
         run: gitleaks detect --source . -r gitleaks-report.json -f json
-
-
-      
-    
