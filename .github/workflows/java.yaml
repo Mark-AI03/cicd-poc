@@ -58,9 +58,19 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
           sudo apt-get update -y
           sudo apt-get install trivy -y
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: maven
+
+      - name: Resolve Maven dependencies
+        run: mvn -B dependency:resolve
+
       # 3rd step --> run Trivy scan
       - name: Run Trivy scan
-        run: trivy fs --format json -o report.json .
+        run: trivy fs --offline-scan --format json -o report.json .
 
       # 4th step --> Install gitleaks for tokens, secrets scan
       - name: Gitleak scan
