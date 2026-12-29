@@ -19,7 +19,7 @@ on:
 jobs:
   # 1st job --> compile
   compile:
-    # runner type
+    # runner type - AWS self hosted VM runner
     runs-on: self-hosted
 
     # steps inside the compile job
