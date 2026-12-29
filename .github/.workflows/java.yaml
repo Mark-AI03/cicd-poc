@@ -50,7 +50,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2 JDK setup
+      # 2 JDK setup - new
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
@@ -73,7 +73,6 @@ jobs:
       - name: Run Trivy scan
         run: trivy fs --offline-scan --format json -o report.json .
 
-      
       
       # 4th step --> Install gitleaks for tokens, secrets scan
       - name: Gitleak scan
