@@ -19,8 +19,8 @@ on:
 jobs:
   # 1st job --> compile
   compile:
-    # runner type - AWS self hosted VM runner
-    runs-on: tmi-shopping-prd
+    # runner type
+    runs-on: ubuntu-24.04
 
     # steps inside the compile job
     steps:
@@ -43,14 +43,14 @@ jobs:
       
   # 2nd job --> test
   security-checks:
-    runs-on: tmi-shopping-prd
+    runs-on: ubuntu-24.04
     needs: compile
     steps:
       # 1st step --> clone code
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2 JDK setup - new
+      # 2 JDK setup
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
@@ -69,10 +69,21 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
           sudo apt-get update -y
           sudo apt-get install trivy -y
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: maven
+
+      - name: Resolve Maven dependencies
+        run: mvn -B dependency:resolve
+
       # 3rd step --> run Trivy scan
       - name: Run Trivy scan
         run: trivy fs --offline-scan --format json -o report.json .
 
+      
       
       # 4th step --> Install gitleaks for tokens, secrets scan
       - name: Gitleak scan
