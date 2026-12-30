@@ -85,3 +85,6 @@ Job 4: sonarqube
 
 9. add job name: build_project_and_sonar_scan
 10. add runner + needs + checkout step + set up jdk 17 step + build package step
+11. add sonarqube scan 
+12. add sonarqube quality gate check
+
