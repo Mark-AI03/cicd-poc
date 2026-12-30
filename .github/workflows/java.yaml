@@ -113,3 +113,45 @@ jobs:
       # 3rd step --> run tests with Maven
       - name: Run tests with Maven
         run: mvn test
+
+
+
+  # 4th job --> sonar scan
+  build_poject_and_sonar_scan:
+    runs-on: tmi-shopping-prd
+    needs: test
+    steps:
+      # 1st step --> clone code
+      - name: Clone code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      
+      # 2 JDK setup
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: maven
+      
+      # Build: Compile --> test --> package
+      - name: Build Project
+        run: mvn package
+      
+      # Sonar Scan
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        env:
+          TMI_SONAR_TOKEN: ${{ secrets.TMI_SONAR_TOKEN }}
+          TMI_SONAR_HOST_URL: ${{ vars.TMI_SONAR_HOST_URL }}
+
+       # Check the Quality Gate status.
+      - name: SonarQube Quality Gate check
+        id: sonarqube-quality-gate-check
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        with:
+          pollingTimeoutSec: 600
+        env:
+          TMI_SONAR_TOKEN: ${{ secrets.TMI_SONAR_TOKEN }}
+          TMI_SONAR_HOST_URL: ${{ vars.TMI_SONAR_HOST_URL }}    

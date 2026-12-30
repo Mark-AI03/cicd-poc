@@ -8,7 +8,7 @@
 Start of a run:  GitHub cache → runner’s ~/.m2/repository/
 End of a run:    runner’s ~/.m2/repository/ → GitHub cache
 
-- 
+- mvn dependency resolve use it for security scan to limit api rate calls to central repositories on the internet.
 
 
 ## Context
@@ -57,7 +57,31 @@ To set up a custom private runner:
 1. create an EC2 on 
 2. sudo apt update
 
-Go to Github actions --> runenrs --> self hosted runner, follow the steps below:
+Go to Github actions --> runner --> self hosted runner, follow the steps below:
 ![alt text](image.png)
 
-3. 
+3. sudo apt install maven
+
+
+Job 3: test
+1. clone code
+2. setup JDK
+3. mvn test
+
+
+Job 4: sonarqube
+1. create Vm
+2. sudo apt update
+3. sudo apt install docker.io + sudo apt install unzip
+4. sudo usermod -aG docker $USER
+5. newgrp docker
+6. docker run -d --name sonar -p 9000:9000 sonarqube:lts-community
+7. access the sonarqube webapp and create a token and save it in github actions secrets
+8. add sonar-project.properties; it give sonar settings for analyzing your propject
+- sonar.projectKey identifies the project in Sonar.
+- sonar.projectName is the name displayed there.
+- sonar.java.binaries tells Sonar where to find compiled Java .class files.
+
+
+9. add job name: build_project_and_sonar_scan
+10. add runner + needs + checkout step + set up jdk 17 step + build package step
