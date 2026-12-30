@@ -1,6 +1,16 @@
 # cicd-poc
 
 
+## Notes:
+![alt text](image-2.png)
+
+- Use cache:maven in every job that requires Maven
+Start of a run:  GitHub cache → runner’s ~/.m2/repository/
+End of a run:    runner’s ~/.m2/repository/ → GitHub cache
+
+- 
+
+
 ## Context
 
 Today I am building a CICD for Java Maven.
